@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-main">נחמי וייס</span>
+      <p>עיצוב פנים לדירות, בתים פרטיים ועסקים - מתכנון ראשוני ועד לפרט האחרון.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>ניווט</h4>
+      <a routerLink="/">ראשי</a>
+      <a routerLink="/projects">פרויקטים</a>
+      <a routerLink="/simulations">הדמיות</a>
+      <a routerLink="/privacy-policy">מדיניות פרטיות</a>
+    </div>
+
+    @if (settings) {
+      <div class="footer-contact">
+        <h4>יצירת קשר</h4>
+        <a [href]="'tel:' + settings.phone">{{ settings.phone }}</a>
+        <a [href]="'mailto:' + settings.email">{{ settings.email }}</a>
+        <div class="social-row">
+          <a [href]="settings.facebook" target="_blank" aria-label="פייסבוק">Facebook</a>
+          <a [href]="settings.instagram" target="_blank" aria-label="אינסטגרם">Instagram</a>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">© {{ currentYear }} כל הזכויות שמורות</div>
+  </div>
+</footer>

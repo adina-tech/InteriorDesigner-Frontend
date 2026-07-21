@@ -1,0 +1,84 @@
+.page-hero {
+  padding: 64px 0 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+
+  p {
+    color: var(--color-text-muted);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.sim-card {
+  display: block;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.sim-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(43, 38, 32, 0.12);
+}
+
+.sim-card-media {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+.sim-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.sim-card:hover .sim-card-media img {
+  transform: scale(1.06);
+}
+
+.sim-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(43, 38, 32, 0.75);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+.sim-card-body {
+  padding: 20px 22px 24px;
+}
+
+.sim-category {
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.sim-card-body h3 {
+  margin: 6px 0 10px;
+  font-size: 1.15rem;
+}
+
+.sim-link {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .sim-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}

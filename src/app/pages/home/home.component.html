@@ -1,0 +1,167 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-media">
+    @for (img of heroImages; track img; let i = $index) {
+      <img [src]="img" alt="עיצוב פנים - תמונת נושא" class="ken-burns" [class.active]="i === activeHeroImage">
+    }
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">עיצוב פנים | דירות · בתים · עסקים</span>
+    @if (settings) {
+      <h1>{{ settings.heroTitle }}</h1>
+      <p class="hero-sub">{{ settings.heroSubtitle }}</p>
+    }
+    <a routerLink="/" fragment="contact" class="btn btn-primary">ליצירת קשר</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about about-dark">
+  <div class="container about-grid">
+    <div class="about-media">
+      <img src="https://images.unsplash.com/photo-1668089677938-b52086753f77?w=800&h=1000&q=80&auto=format&fit=crop" alt="נעים מאוד">
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">אודות</span>
+      <h2>נעים מאוד! נחמי וייס</h2>
+      @if (settings) {
+        <p>{{ settings.aboutText }}</p>
+      }
+      <a routerLink="/projects" class="btn btn-outline">לצפייה בפרויקטים</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">תיק עבודות</span>
+      <h2>פרויקטים נבחרים</h2>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of featuredProjects; track project.projectId) {
+        <a [routerLink]="['/projects', project.slug]" class="project-card">
+          <div class="project-card-media">
+            <img [src]="project.coverImageUrl" [alt]="project.title">
+          </div>
+          <div class="project-card-body">
+            <span class="project-category">{{ project.categoryName }}</span>
+            <h3>{{ project.title }}</h3>
+            <span class="project-link">לכניסה לפרויקט ←</span>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="center-cta">
+      <a routerLink="/projects" class="btn btn-outline">לכל הפרויקטים</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">לקוחות ממליצים</span>
+      <h2>מה אומרים עלינו</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      @for (t of testimonials; track t.testimonialId) {
+        <div class="testimonial-card">
+          <span class="quote-mark">&rdquo;</span>
+          <p class="testimonial-content">{{ t.content }}</p>
+          <div class="testimonial-author">
+            <span class="author-avatar">{{ t.clientName.charAt(0) }}</span>
+            <div class="author-info">
+              <span class="author-name">{{ t.clientName }}</span>
+              <span class="author-role">{{ t.clientRoleOrCity }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt contact">
+  <div class="container contact-grid">
+    <div class="contact-intro">
+      <span class="eyebrow">בואו נתחיל</span>
+      <h2>מה תרצו לעצב? דירה או עסק</h2>
+      <p>השאירו פרטים ואחזור אליכם בהקדם.</p>
+      @if (settings) {
+        <div class="contact-details">
+          <a [href]="'tel:' + settings.phone">{{ settings.phone }}</a>
+          <a [href]="'mailto:' + settings.email">{{ settings.email }}</a>
+        </div>
+      }
+    </div>
+
+    <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      @if (formSuccess) {
+        <div class="form-success">תודה! הפנייה התקבלה ואחזור אליך בהקדם.</div>
+      }
+
+      <div class="form-field">
+        <label for="fullName">שם מלא</label>
+        <input id="fullName" type="text" formControlName="fullName" placeholder="שם מלא">
+        @if (formSubmitted && f['fullName'].invalid) {
+          <span class="form-error">נא להזין שם מלא</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="phone">טלפון</label>
+        <input id="phone" type="tel" formControlName="phone" placeholder="050-0000000">
+        @if (formSubmitted && f['phone'].invalid) {
+          <span class="form-error">נא להזין מספר טלפון תקין</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="email">אימייל</label>
+        <input id="email" type="email" formControlName="email" placeholder="name&#64;example.com">
+        @if (formSubmitted && f['email'].invalid) {
+          <span class="form-error">נא להזין כתובת אימייל תקינה</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="reason">סיבת פנייה</label>
+        <select id="reason" formControlName="reason">
+          <option value="" disabled selected>בחרו סיבת פנייה</option>
+          <option value="apartment">עיצוב דירה</option>
+          <option value="house">עיצוב בית פרטי</option>
+          <option value="business">עיצוב עסק</option>
+          <option value="other">אחר</option>
+        </select>
+        @if (formSubmitted && f['reason'].invalid) {
+          <span class="form-error">נא לבחור סיבת פנייה</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="message">הודעה (לא חובה)</label>
+        <textarea id="message" rows="3" formControlName="message" placeholder="ספרו לי קצת על הפרויקט..."></textarea>
+      </div>
+
+      <div class="form-field consent-field">
+        <label class="consent-label">
+          <input type="checkbox" formControlName="privacyConsent">
+          <span>מאשר/ת שימוש בפרטים בהתאם ל<a routerLink="/privacy-policy">מדיניות הפרטיות</a></span>
+        </label>
+        @if (formSubmitted && f['privacyConsent'].invalid) {
+          <span class="form-error">יש לאשר את מדיניות הפרטיות</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary submit-btn">שליחה</button>
+    </form>
+  </div>
+</section>

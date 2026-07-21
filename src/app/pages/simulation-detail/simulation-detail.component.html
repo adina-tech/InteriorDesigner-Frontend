@@ -1,0 +1,46 @@
+@if (simulation) {
+  <section class="detail-hero">
+    <img [src]="simulation.coverImageUrl" [alt]="simulation.title">
+    <div class="detail-hero-overlay"></div>
+    <div class="container detail-hero-content">
+      <span class="eyebrow">הדמיה · {{ simulation.categoryName }}</span>
+      <h1>{{ simulation.title }}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-grid">
+      <p>{{ simulation.description }}</p>
+    </div>
+
+    <div class="container">
+      <div class="gallery-grid">
+        @for (img of simulation.images; track img.imageId) {
+          <button class="gallery-item" (click)="openLightbox(img.imageUrl)">
+            <img [src]="img.imageUrl" [alt]="simulation.title" loading="lazy">
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="container back-row">
+      <a routerLink="/simulations" class="btn btn-outline">חזרה להדמיות</a>
+    </div>
+  </section>
+
+  @if (lightboxImage) {
+    <div class="lightbox" (click)="closeLightbox()">
+      <button class="lightbox-close" (click)="closeLightbox()" aria-label="סגירה">✕</button>
+      <img [src]="lightboxImage" alt="תצוגה מוגדלת" (click)="$event.stopPropagation()">
+    </div>
+  }
+}
+
+@if (notFound) {
+  <section class="section not-found">
+    <div class="container">
+      <h2>ההדמיה לא נמצאה</h2>
+      <a routerLink="/simulations" class="btn btn-primary">חזרה להדמיות</a>
+    </div>
+  </section>
+}

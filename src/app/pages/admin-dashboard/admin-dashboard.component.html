@@ -1,0 +1,18 @@
+<section class="section admin-placeholder">
+  <div class="container">
+    <span class="eyebrow">פאנל ניהול</span>
+    <h1>שלום, {{ auth.currentAdminName() }} 👋</h1>
+
+    <div class="status-box">
+      <strong>בדיקת הגנה מול השרת:</strong>
+      <p>{{ protectedCheckResult || 'בודקת...' }}</p>
+    </div>
+
+    <p class="note">
+      זהו עמוד זמני להוכחת שהתחברות ההגנה עובדות מקצה לקצה. כאן ייבנו בהמשך
+      מסכי הניהול האמיתיים: פרויקטים, הדמיות, המלצות, לידים והגדרות אתר.
+    </p>
+
+    <button class="btn btn-outline" (click)="logout()">התנתקות</button>
+  </div>
+</section>

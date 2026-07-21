@@ -1,0 +1,27 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">הדמיות</span>
+    <h1>איך זה הולך להראות</h1>
+    <p>הדמיות אדריכליות נבחרות, המאפשרות לקבל טעימה והשראה לפני שמתחילים לתכנן.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sim-grid">
+      @for (sim of simulations; track sim.simulationId) {
+        <a [routerLink]="['/simulations', sim.slug]" class="sim-card">
+          <div class="sim-card-media">
+            <img [src]="sim.coverImageUrl" [alt]="sim.title" loading="lazy">
+            <span class="sim-badge">הדמיה</span>
+          </div>
+          <div class="sim-card-body">
+            <span class="sim-category">{{ sim.categoryName }}</span>
+            <h3>{{ sim.title }}</h3>
+            <span class="sim-link">לכניסה להדמייה ←</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

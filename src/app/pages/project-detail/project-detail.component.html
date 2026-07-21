@@ -1,0 +1,60 @@
+@if (project) {
+  <section class="detail-hero">
+    <img [src]="project.coverImageUrl" [alt]="project.title">
+    <div class="detail-hero-overlay"></div>
+    <div class="container detail-hero-content">
+      <span class="eyebrow">{{ project.categoryName }}</span>
+      <h1>{{ project.title }}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-grid">
+      <div class="detail-description">
+        <h2>קצת על הפרויקט</h2>
+        <p>{{ project.fullDescription }}</p>
+
+        @if (project.credits.length > 0) {
+          <div class="credits">
+            <h3>קרדיטים</h3>
+            <ul>
+              @for (credit of project.credits; track credit.roleName) {
+                <li><span class="credit-role">{{ credit.roleName }}:</span> {{ credit.supplierName }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="gallery-grid">
+        @for (img of project.images; track img.imageId) {
+          <button class="gallery-item" (click)="openLightbox(img.imageUrl)">
+            <img [src]="img.imageUrl" [alt]="img.altText || project.title" loading="lazy">
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="container back-row">
+      <a routerLink="/projects" class="btn btn-outline">חזרה לפרויקטים</a>
+    </div>
+  </section>
+
+  @if (lightboxImage) {
+    <div class="lightbox" (click)="closeLightbox()">
+      <button class="lightbox-close" (click)="closeLightbox()" aria-label="סגירה">✕</button>
+      <img [src]="lightboxImage" alt="תצוגה מוגדלת" (click)="$event.stopPropagation()">
+    </div>
+  }
+}
+
+@if (notFound) {
+  <section class="section not-found">
+    <div class="container">
+      <h2>הפרויקט לא נמצא</h2>
+      <a routerLink="/projects" class="btn btn-primary">חזרה לפרויקטים</a>
+    </div>
+  </section>
+}
